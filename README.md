@@ -1,57 +1,66 @@
 # Enterprise QA Leadership Toolkit
 
-A practical portfolio project showing how I would organise quality assurance for a fictional enterprise Order Management System (OMS).
+A practical portfolio project demonstrating how I would organise quality assurance for a fictional enterprise Order Management System (OMS).
 
-> **Scenario notice:** The application, workflows, risks and sample artefacts in this repository are fictional and use synthetic examples. They do not contain employer or customer information.
+> **Scenario notice:** The application, workflows, risks, sample defects, metrics and execution data in this repository are fictional and use synthetic examples. They do not contain employer or customer information.
 
-## Problem statement
+## What this project demonstrates
 
-An enterprise order workflow crosses several business capabilities: customer management, product and pricing, inventory, order placement, payment, fulfilment and returns. A defect at an integration boundary can affect revenue, customer experience or downstream operations.
-
-This project demonstrates a risk-based approach to planning and communicating quality across that workflow.
-
-## Project objectives
-
-1. Translate business workflows into testable scope.
-2. Prioritise testing by business impact and likelihood.
-3. Make dependencies, assumptions and environment needs visible.
-4. Define defect triage and release-readiness practices.
-5. Communicate quality status without presenting test execution as a guarantee of zero defects.
-
-## Initial deliverables
-
-- [Quality strategy](docs/quality-strategy.md)
-- [Risk register](test-artifacts/risk-register.md)
-- [Release-readiness checklist](test-artifacts/release-readiness-checklist.md)
+- Translating business workflows into testable scope and acceptance criteria.
+- Risk-based test planning across UI, API, integration and business-process boundaries.
+- Requirement-to-test traceability and defect governance.
+- Root-cause analysis using 5 Whys, contributing factors and corrective/preventive actions.
+- Quality metrics that support decisions rather than reward test volume.
+- Release-readiness communication with explicit risks, assumptions and exit criteria.
 
 ## Fictional system scope
 
-| Area | Example capability |
-|---|---|
-| Customer | Create and maintain customer accounts |
-| Catalogue | Search products and retrieve current prices |
-| Inventory | Check available-to-promise quantity |
-| Order | Create, amend and cancel orders |
-| Payment | Authorise or decline payment |
-| Fulfilment | Allocate, dispatch and track orders |
-| Returns | Initiate a return and process a refund |
+The OMS covers customer management, catalogue and pricing, inventory, order placement, payment, fulfilment and returns. Failures at integration boundaries can affect revenue, customer experience and downstream operations.
+
+| Area | Example capability | Example risk |
+|---|---|---|
+| Customer | Create and maintain customer accounts | Invalid or duplicate customer data |
+| Catalogue | Search products and retrieve prices | Stale or incorrect pricing |
+| Inventory | Check available-to-promise quantity | Overselling or incorrect stock |
+| Order | Create, amend and cancel orders | Duplicate or inconsistent orders |
+| Payment | Authorise or decline payment | Incorrect payment/order state |
+| Fulfilment | Allocate, dispatch and track orders | Orders stuck or dispatched incorrectly |
+| Returns | Initiate return and process refund | Incorrect refund or inventory adjustment |
+
+## Project artefacts
+
+### Strategy and analysis
+- [Quality strategy](docs/quality-strategy.md)
+- [Requirements analysis](docs/requirements-analysis.md)
+
+### Test design and governance
+- [Risk register](test-artifacts/risk-register.md)
+- [Test scenarios](test-artifacts/test-scenarios.md)
+- [Detailed test cases](test-artifacts/detailed-test-cases.md)
+- [Requirements traceability matrix](test-artifacts/requirements-traceability-matrix.md)
+- [Release-readiness checklist](test-artifacts/release-readiness-checklist.md)
+
+### Leadership and continuous improvement
+- [Defect RCA example — 5 Whys and CAPA](test-artifacts/defect-rca-example.md)
+- [Quality metrics and interpretation](test-artifacts/quality-metrics.md)
 
 ## Working principles
 
-- Start with business-critical journeys and integration risks.
-- Separate confirmed facts from assumptions and open questions.
-- Use traceability from requirement to risk, test and defect.
-- Record evidence and environment/build details for meaningful results.
-- Escalate unresolved critical risks before release decisions.
-- Treat release approval as a documented business decision informed by QA evidence.
+1. Start with business-critical journeys, dependencies and failure impact.
+2. Separate confirmed facts from assumptions and open questions.
+3. Link requirements to risks, tests, defects and release decisions.
+4. Record build, environment and evidence so results are reproducible.
+5. Prioritise defects by customer/business impact, not by who found them.
+6. Escalate unresolved critical risks before release decisions.
+7. Treat release approval as a documented business decision informed by QA evidence—not as a guarantee of zero defects.
 
-## Current status
+## Status
 
-**Phase 1 — Foundation artefacts.** The initial scenario, quality strategy, risk register and release checklist are being established. Test cases and execution evidence will be added in subsequent iterations.
+The repository contains strategy, analysis, test design, traceability and leadership artefacts. Additional examples are labelled as illustrative. No execution results are presented as real product test outcomes.
 
-## Next increments
+## Next improvements
 
-1. Add requirement-to-test traceability and detailed test scenarios.
-2. Add sample defect reports and a triage workflow.
-3. Add a test execution summary with clearly labelled synthetic results.
-4. Review the artefacts against feedback and refine the approach.
+- Add a small synthetic defect dataset and calculate selected quality metrics.
+- Add an example test execution report with clear pass/fail/blocked definitions.
+- Add API contract and idempotency scenarios.
+- Review artefacts for consistency and maintainability.
